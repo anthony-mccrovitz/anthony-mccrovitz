@@ -1,31 +1,25 @@
-# 👋 Welcome to Anthony McCrovitz's GitHub
+# Anthony McCrovitz
 
-## 🧠 About Me
-I'm a Computer Science student at Purdue University (Class of 2026) passionate about building cool, useful tech — from ML tools and startup MVPs to Unity games and personal automations.
+Computer Science at Purdue, graduating December 2026. I build full-stack systems that ship to real users.
 
-This summer, I’m working as a intern at **Sphery AG** in Switzerland, helping design rhythm-based fitness games, working on developing ML models, web design/UX, and working a Research Study. Previously, I contributed at **AWS**, completed a mentorship program at **Deloitte**, and launched a profitable smart home tech business in Indiana.
+## What I'm working on
 
-## ⚒️ Tech Stack
-Here are some tools I’ve been working with lately:
+**Adaptive training platform** — Sphery AG, Zürich. Sole engineer on a system that generates personalized workout plans from production data: ~1,000 members, 21K+ logged workouts, 1M+ heart-rate readings. Next.js/TypeScript, FastAPI, MySQL, Docker. Shipping to live users August 2026.
 
-![Python](https://img.shields.io/badge/-Python-black?style=flat-square&logo=Python) 
-![JavaScript](https://img.shields.io/badge/-JavaScript-black?style=flat-square&logo=javascript)
-![React](https://img.shields.io/badge/-React-black?style=flat-square&logo=react)
-![Next.js](https://img.shields.io/badge/-Next.js-black?style=flat-square&logo=next.js)
-![Firebase](https://img.shields.io/badge/-Firebase-black?style=flat-square&logo=firebase)
-![Unity](https://img.shields.io/badge/-Unity-black?style=flat-square&logo=unity)
-![Scikit-Learn](https://img.shields.io/badge/-Scikit--Learn-black?style=flat-square&logo=scikit-learn)
-![Pandas](https://img.shields.io/badge/-Pandas-black?style=flat-square&logo=pandas)
+**Overlay** *(private)* — multi-sport predictive modeling system across 10 sports and 21 markets. 12,000+ graded predictions against a schema-validated ledger, with model promotion enforced as CI-tested code: seven statistical checks that no model can bypass to reach deployment.
 
-## 🧪 Projects Worth Checking Out
-- 🔧 [Duneland Home Tech Website](https://www.dunelandhometech.com) – local tech services site built with Next.js, optimized for SEO
-- 🧠 [ARMDecl](https://github.com/anthonymccrovitz/arm-decl) – translates ARMv8 assembly to plain English like CDecl
-- ⚾ [MLB WAR Predictor](https://github.com/anthony-mccrovitz/mlb_war_prediction) – machine learning model that predicts baseball player WAR
-- 📈 [Stock Price Predictor](https://github.com/anthonymccrovitz/Stock-Price-Prediction) – ML model with backtesting for Yahoo Finance data
+## Previously
 
-## 📫 Contact Me
-- 💼 [LinkedIn](https://www.linkedin.com/in/amccrovitz20)  
-- 🌐 [Personal Website](https://www.anthonymccrovitz.com)  
-- 📬 Email: anthonymccrovitz02@gmail.com
+**the-sphere.fit** — built and shipped solo during my 2025 internship at Sphery. The company's customer-acquisition and checkout platform, still running in production a year later. React/TypeScript, Tailwind, Vercel, 400+ EN/DE i18n keys.
 
-Let’s build something together 🚀
+**BoilerPark** — real-time campus parking app, 8-person team. I built most of the React Native/Expo iOS client and the Django REST layer behind it.
+
+**Duneland Home Tech Solutions** — ran a smart-home consultancy through 20+ paid installations while in school.
+
+## Stack
+
+Python · TypeScript · FastAPI · Next.js · React · React Native · Django · MySQL · PostgreSQL · Docker · scikit-learn · pandas
+
+## Contact
+
+[anthonymccrovitz.com](https://anthonymccrovitz.com) · [LinkedIn](https://linkedin.com/in/amccrovitz20) · anthony@anthonymccrovitz.com
