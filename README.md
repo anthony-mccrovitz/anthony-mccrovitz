@@ -1,16 +1,16 @@
 # Anthony McCrovitz
 
-Computer Science at Purdue, graduating December 2026. I build full-stack systems that ship to real users.
+I graduate from Purdue with a B.S. in Computer Science in December 2026 and can start full-time immediately. I build web applications and data tools with Python and TypeScript.
 
-## What I'm working on
+## Selected work
 
-**Adaptive training platform** — Sphery AG, Zürich. Sole engineer on a system that generates personalized workout plans from production data: ~1,000 members, 21K+ logged workouts, 1M+ heart-rate readings. Next.js/TypeScript, FastAPI, MySQL, Docker. Shipping to live users August 2026.
+**[Adaptive training platform](https://github.com/Sphery-AG/adaptive-training-engine)** — I built the fitness estimation and planning engine at Sphery AG. It uses training history to generate an eight-week plan and explains adjustments after a workout. The source data covered about 1,000 members, 21K+ workouts and 1M+ heart-rate readings. The planner shipped in August 2026. Built with FastAPI, Next.js, TypeScript, MySQL and Docker.
 
-**Overlay** *(private)* — multi-sport predictive modeling system across 10 sports and 21 markets. 12,000+ graded predictions against a schema-validated ledger, with model promotion enforced as CI-tested code: seven statistical checks that no model can bypass to reach deployment.
+**[Overlay](https://github.com/anthony-mccrovitz/Overlay)** — A Python project for evaluating sports predictions.
 
 ## Previously
 
-**the-sphere.fit** — built and shipped solo during my 2025 internship at Sphery. The company's customer-acquisition and checkout platform, still running in production a year later. React/TypeScript, Tailwind, Vercel, 400+ EN/DE i18n keys.
+**the-sphere.fit** — built and shipped solo during my 2025 internship at Sphery. I built the bilingual website for Sphery’s gym in Darmstadt and wrote handoff guides for staff. React/TypeScript, Tailwind, Vercel, 400+ EN/DE i18n keys.
 
 **BoilerPark** — real-time campus parking app, 8-person team. I built most of the React Native/Expo iOS client and the Django REST layer behind it.
 
