@@ -1,25 +1,25 @@
 # Anthony McCrovitz
 
-I graduate from Purdue with a B.S. in Computer Science in December 2026 and can start full-time immediately. I build web applications and data tools with Python and TypeScript.
+Purdue Computer Science, graduating December 2026. Looking for remote new-grad roles in software engineering, forward deployed engineering and solutions engineering.
 
-## Selected work
+## Work
 
-**[Adaptive training platform](https://github.com/Sphery-AG/adaptive-training-engine)** — I built the fitness estimation and planning engine at Sphery AG. It uses training history to generate an eight-week plan and explains adjustments after a workout. The source data covered about 1,000 members, 21K+ workouts and 1M+ heart-rate readings. The planner shipped in August 2026. Built with FastAPI, Next.js, TypeScript, MySQL and Docker.
+**[Sift](https://github.com/anthony-mccrovitz/sift)** (solo project): retrieval over 460 public-sector PDFs with page-level citations. 93.75% recall@6 on 32 answerable questions, and CI fails the build when retrieval quality drops. Python, FastAPI, PostgreSQL, pgvector.
 
-**[Overlay](https://github.com/anthony-mccrovitz/Overlay)** — A Python project for evaluating sports predictions.
+**[Adaptive training platform](https://github.com/Sphery-AG/adaptive-training-engine)** (Sphery AG, Zurich, summer 2026): sole engineer on an adaptive 8-week training-plan platform, turning the founders' training concept into a working end-to-end product on real member data. Wrote the pipeline that turns raw session data into each member's heart-rate profile and training zones, working from about 1,000 members, 21K+ workouts and 1M+ heart-rate readings. Integrated the planner with NEXUS, Sphery's gym-floor kiosk software, and built and scripted the product demo for sales talks with the parent company of Gold's Gym. Python, FastAPI, Next.js, MySQL, Docker.
 
-## Previously
+**[the-sphere.fit](https://the-sphere.fit)** (Sphery AG, summer 2025): designed, built and launched the website for Sphery's fitness studio in Darmstadt on my own, in German and English, with a handoff guide for non-engineers. That summer I also built a motivational engine for ExerCube games (34 Gaussian mixture models that set personal score targets) and the data pipeline for a 47-participant training study with TU Darmstadt. React, TypeScript, Python.
 
-**the-sphere.fit** — built and shipped solo during my 2025 internship at Sphery. I built the bilingual website for Sphery’s gym in Darmstadt and wrote handoff guides for staff. React/TypeScript, Tailwind, Vercel, 400+ EN/DE i18n keys.
+**[BoilerPark](https://github.com/Neel-Vachhani/Purdue-Parking-App)** (8-person team): campus parking app. I built saved starting locations, travel-time estimates, lot events and push notifications across the React Native client and Django REST backend.
 
-**BoilerPark** — real-time campus parking app, 8-person team. I built most of the React Native/Expo iOS client and the Django REST layer behind it.
+**[Yarrow](https://github.com/jaimexu8/yarrow)** (senior capstone, 6-person team, in progress): document-parsing system on FastAPI and Next.js. I built resumable uploads with duplicate detection, password resets and session revocation, and the API test harness.
 
-**Duneland Home Tech Solutions** — ran a smart-home consultancy through 20+ paid installations while in school.
+**Duneland Home Tech Solutions** (founder, 2024 to 2025): scoped, installed and supported 20+ paid smart-home systems.
 
 ## Stack
 
-Python · TypeScript · FastAPI · Next.js · React · React Native · Django · MySQL · PostgreSQL · Docker · scikit-learn · pandas
+Python, TypeScript, FastAPI, Next.js, React, React Native, Django REST, PostgreSQL, MySQL, Docker, scikit-learn, pandas
 
 ## Contact
 
-[anthonymccrovitz.com](https://anthonymccrovitz.com) · [LinkedIn](https://linkedin.com/in/amccrovitz20) · anthony@anthonymccrovitz.com
+[anthonymccrovitz.com](https://anthonymccrovitz.com) | [LinkedIn](https://linkedin.com/in/amccrovitz20) | anthony@anthonymccrovitz.com
