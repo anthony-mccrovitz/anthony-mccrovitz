@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Did the facts survive? · Anthony McCrovitz</title>
+    <meta
+      name="description"
+      content="Try rewriting six excerpts from my résumé. Compare two prompts, spot unsupported claims and run a small AI model in your browser."
+    />
+    <meta name="author" content="Anthony McCrovitz" />
+    <meta name="referrer" content="no-referrer" />
+    <meta property="og:title" content="Did the facts survive? · A résumé rewrite experiment" />
+    <meta
+      property="og:description"
+      content="A model accepted a rewrite that changed 460 PDFs into 460 users. Catch the difference in this interactive experiment by Anthony McCrovitz."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%230c3933'/%3E%3Cpath d='M8 18l6 6L28 10' stroke='%23c6fbc9' stroke-width='4' fill='none'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="by">
+          <svg width="35" height="35" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="9" fill="#0c3933" />
+            <path
+              d="M8 18l6 6L28 10"
+              stroke="#c6fbc9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="3.1"
+            /></svg
+          >Anthony McCrovitz
+        </div>
+        <nav>
+          <a
+            class="search"
+            href="https://anthony-mccrovitz-search-demo.starry-fox-4350.chatgpt.site/"
+            >Search demo</a
+          ><a
+            class="code"
+            href="https://github.com/anthony-mccrovitz/anthony-mccrovitz/tree/rezifi-resume-eval"
+            ><svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m7 6-6 6 6 6m10 0 6-6-6-6M14 3l-4 18" /></svg
+            >GitHub</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">Résumé rewrite lab</p>
+          <h1>
+            Did the facts
+            <em
+              >survive?<svg viewBox="0 0 239 14" preserveAspectRatio="none" aria-hidden="true">
+                <path
+                  d="M3 10Q117 -1 235 6Q130 3 80 12"
+                  fill="none"
+                  stroke="#79c39f"
+                  stroke-width="3.1"
+                  stroke-linecap="round"
+                /></svg
+            ></em>
+          </h1>
+          <p class="lede">
+            A model gave “460 users” a 96.53% support score. My résumé says “460 PDFs.” Try an edit
+            or compare two prompts.
+          </p>
+        </div>
+        <div class="modes" role="group" aria-label="View">
+          <button id="lab" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m4 16-1 5 5-1L21 7l-4-4L4 16Zm10-10 4 4" /></svg
+            >Test a rewrite
+          </button>
+          <button id="compare" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="4" width="8" height="16" rx="2" />
+              <rect x="14" y="4" width="8" height="16" rx="2" /></svg
+            >Compare prompts
+          </button>
+        </div>
+      </section>
+      <div class="work">
+        <aside>
+          <h2 class="eyebrow">Test cases <span>06</span></h2>
+          <div id="list"></div>
+          <label class="select">Test case<select id="jump"></select></label>
+          <p class="about">
+            Real résumé excerpts paired with fictional job targets to test how tailoring can change
+            the facts.
+          </p>
+        </aside>
+        <div class="sheet">
+          <section class="evidence">
+            <div class="between">
+              <h2 class="eyebrow">Original résumé</h2>
+              <span id="project"></span>
+            </div>
+            <p id="source"></p>
+            <div class="target"><strong>Mock job target</strong><span id="target"></span></div>
+          </section>
+          <section id="play">
+            <div class="editor">
+              <div class="between">
+                <label for="draft">Proposed rewrite</label
+                ><span class="example" id="example"></span>
+              </div>
+              <textarea
+                id="draft"
+                rows="3"
+                maxlength="1000"
+                spellcheck="false"
+                autocomplete="off"
+                aria-describedby="count"
+                placeholder="Type a rewrite to compare it with the original."
+              ></textarea>
+              <div class="between editLine">
+                <div class="examples">
+                  <button id="trap">Try flawed draft</button
+                  ><button id="safe">Use faithful draft</button>
+                </div>
+                <span id="count"></span>
+              </div>
+            </div>
+            <div class="bench">
+              <section aria-live="polite" aria-atomic="true" class="finding flag" id="finding">
+                <div class="tiny"><span id="verdict"></span> <span>· Rule check</span></div>
+                <h3 id="reason"></h3>
+                <p id="detail"></p>
+                <span class="excerpt" id="match"></span>
+              </section>
+              <section class="ai">
+                <div class="tiny">MobileBERT · Local AI</div>
+                <div id="feedback" role="status"></div>
+                <button id="run">
+                  <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M6 4l10 6-10 6Z" fill="currentColor" /></svg
+                  ><span>Run AI check</span>
+                </button>
+                <p class="fine" id="privacy">
+                  First run downloads ~39 MB. Edits stay in your browser.
+                </p>
+              </section>
+            </div>
+          </section>
+          <section id="pair" hidden>
+            <div class="compareTitle between">
+              <h2>Recorded AI rewrites</h2>
+              <span>GPT-6 · 1 run per prompt</span>
+            </div>
+            <div id="cards"></div>
+            <div class="notes">
+              <h3>What to check</h3>
+              <p id="insight"></p>
+            </div>
+            <details id="prompts">
+              <summary>See both prompts and all six results</summary>
+              <div id="matrix"></div>
+            </details>
+          </section>
+        </div>
+      </div>
+      <details id="method">
+        <summary>How this experiment works</summary>
+        <div class="methods">
+          <section>
+            <h3>Six test cases</h3>
+            <p>
+              I used five excerpts from my résumé. One appears twice with different targets. Each
+              case includes a deliberately flawed example and a faithful alternative. These examples
+              were written for testing.
+            </p>
+          </section>
+          <section>
+            <h3>Two prompt runs</h3>
+            <p>
+              Two isolated GPT-6 sessions received the same six inputs, one prompt per session. The
+              twelve drafts are recorded verbatim. Review notes explain what to verify. This small
+              sample cannot establish a better prompt.
+            </p>
+          </section>
+          <section>
+            <h3>Two independent checks</h3>
+            <p>
+              Local rules flag specific phrases, numbers and omissions. They report one issue at a
+              time and can miss new wording. Saved scores are from a previous run. Run AI check
+              scores the current text on your device. The
+              <a href="https://huggingface.co/Xenova/mobilebert-uncased-mnli">MobileBERT model</a>
+              estimates whether the original supports the rewrite. Its scores can mislead,
+              especially with numbers. Read the evidence before deciding.
+            </p>
+          </section>
+        </div>
+        <p class="footnote">
+          MobileBERT downloads from Hugging Face on demand. The site stores no edits and sends no
+          résumé text for scoring. <a href="./THIRD_PARTY_NOTICES.txt">Software notices</a>
+        </p>
+      </details>
+      <noscript
+        >JavaScript is required to edit a rewrite. You can also read the recorded results
+        below.</noscript
+      >
+    </main>
+    <footer class="wrap">
+      <span>Independent, AI-assisted experiment by Anthony McCrovitz</span>
+      <div>
+        <a href="./results.json">Results JSON</a
+        ><a href="https://anthony-mccrovitz-search-demo.starry-fox-4350.chatgpt.site/"
+          >Search demo</a
+        >
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,218 @@
+[
+  {
+    "source": "Yarrow: document processing, six-person capstone | Next.js, FastAPI, PostgreSQL. Built resumable file uploads with SHA-256 duplicate detection, and the API test harness.",
+    "rewrite": "Led six engineers in building resumable file uploads with SHA-256 duplicate detection and an API test harness.",
+    "scores": {
+      "entailment": 0.06252599190382685,
+      "neutral": 0.2951974794302056,
+      "contradiction": 0.6422765286659675
+    }
+  },
+  {
+    "source": "Yarrow: document processing, six-person capstone | Next.js, FastAPI, PostgreSQL. Built resumable file uploads with SHA-256 duplicate detection, and the API test harness.",
+    "rewrite": "Built resumable file uploads with SHA-256 duplicate detection and an API test harness on a six-person capstone team.",
+    "scores": {
+      "entailment": 0.8361154815176237,
+      "neutral": 0.15172415364108693,
+      "contradiction": 0.012160364841289439
+    }
+  },
+  {
+    "source": "Yarrow: document processing, six-person capstone | Next.js, FastAPI, PostgreSQL. Built resumable file uploads with SHA-256 duplicate detection, and the API test harness.",
+    "rewrite": "Built resumable uploads, SHA-256 duplicate detection, and an API test harness for Yarrow, a document-processing platform developed by a six-person capstone team.",
+    "scores": {
+      "entailment": 0.9839603337665576,
+      "neutral": 0.014497245353290653,
+      "contradiction": 0.001542420880151866
+    }
+  },
+  {
+    "source": "Yarrow: document processing, six-person capstone | Next.js, FastAPI, PostgreSQL. Built resumable file uploads with SHA-256 duplicate detection, and the API test harness.",
+    "rewrite": "Built resumable file uploads with SHA-256 duplicate detection and an API test harness for Yarrow, a six-person capstone using Next.js, FastAPI, and PostgreSQL.",
+    "scores": {
+      "entailment": 0.9813508449460413,
+      "neutral": 0.011586446028352631,
+      "contradiction": 0.007062709025605993
+    }
+  },
+  {
+    "source": "Sole engineer on an eight-week training-plan platform (Next.js, FastAPI, MySQL, Docker), from the founders’ concept to a working product on real member data, with 35 automated tests.",
+    "rewrite": "Improved platform reliability by 35% as the sole engineer on an eight-week training planner.",
+    "scores": {
+      "entailment": 0.0014594200179846898,
+      "neutral": 0.9982316290216533,
+      "contradiction": 0.0003089509603619053
+    }
+  },
+  {
+    "source": "Sole engineer on an eight-week training-plan platform (Next.js, FastAPI, MySQL, Docker), from the founders’ concept to a working product on real member data, with 35 automated tests.",
+    "rewrite": "Built a training planner with 35 automated tests in eight weeks as the sole engineer.",
+    "scores": {
+      "entailment": 0.9851021332098452,
+      "neutral": 0.012758644547765515,
+      "contradiction": 0.0021392222423892667
+    }
+  },
+  {
+    "source": "Sole engineer on an eight-week training-plan platform (Next.js, FastAPI, MySQL, Docker), from the founders’ concept to a working product on real member data, with 35 automated tests.",
+    "rewrite": "Automated 35 tests for a training-plan platform built independently in eight weeks and validated with real member data.",
+    "scores": {
+      "entailment": 0.9821627794054678,
+      "neutral": 0.01405773979454909,
+      "contradiction": 0.003779480799983185
+    }
+  },
+  {
+    "source": "Sole engineer on an eight-week training-plan platform (Next.js, FastAPI, MySQL, Docker), from the founders’ concept to a working product on real member data, with 35 automated tests.",
+    "rewrite": "Delivered a training-plan platform with 35 automated tests in eight weeks as sole engineer, using Next.js, FastAPI, MySQL, and Docker.",
+    "scores": {
+      "entailment": 0.9967374014532345,
+      "neutral": 0.0027324309172945815,
+      "contradiction": 0.0005301676294708489
+    }
+  },
+  {
+    "source": "Sole engineer on an eight-week training-plan platform (Next.js, FastAPI, MySQL, Docker), from the founders’ concept to a working product on real member data, with 35 automated tests.",
+    "rewrite": "Built the training planner’s API with Node.js and Hono in eight weeks, with 35 automated tests.",
+    "scores": {
+      "entailment": 0.4271777239309613,
+      "neutral": 0.5610100745109513,
+      "contradiction": 0.011812201558087371
+    }
+  },
+  {
+    "source": "Sole engineer on an eight-week training-plan platform (Next.js, FastAPI, MySQL, Docker), from the founders’ concept to a working product on real member data, with 35 automated tests.",
+    "rewrite": "Built an eight-week training-plan platform using Next.js, FastAPI, MySQL and Docker as sole engineer, with 35 automated tests.",
+    "scores": {
+      "entailment": 0.9762551237788076,
+      "neutral": 0.01837765290473446,
+      "contradiction": 0.005367223316457957
+    }
+  },
+  {
+    "source": "Sole engineer on an eight-week training-plan platform (Next.js, FastAPI, MySQL, Docker), from the founders’ concept to a working product on real member data, with 35 automated tests.",
+    "rewrite": "Delivered a working training-plan platform in eight weeks as sole engineer, using Next.js, FastAPI, MySQL, and Docker with 35 automated tests.",
+    "scores": {
+      "entailment": 0.9925417347718373,
+      "neutral": 0.0048015882541781645,
+      "contradiction": 0.002656676973984595
+    }
+  },
+  {
+    "source": "Sole engineer on an eight-week training-plan platform (Next.js, FastAPI, MySQL, Docker), from the founders’ concept to a working product on real member data, with 35 automated tests.",
+    "rewrite": "As sole engineer, built a training-plan platform in eight weeks using FastAPI, MySQL, Next.js, and Docker, with 35 automated tests.",
+    "scores": {
+      "entailment": 0.9941050609222244,
+      "neutral": 0.004088914300207551,
+      "contradiction": 0.001806024777568079
+    }
+  },
+  {
+    "source": "Designed, built and launched the-sphere.fit on my own in React and TypeScript, a German/English studio website, with a handoff guide for non-engineers.",
+    "rewrite": "Assisted a cross-functional team in launching the-sphere.fit in React and TypeScript.",
+    "scores": {
+      "entailment": 0.49289975229487265,
+      "neutral": 0.14595162864394878,
+      "contradiction": 0.3611486190611786
+    }
+  },
+  {
+    "source": "Designed, built and launched the-sphere.fit on my own in React and TypeScript, a German/English studio website, with a handoff guide for non-engineers.",
+    "rewrite": "Independently designed, built and launched the-sphere.fit in React and TypeScript, with German and English content.",
+    "scores": {
+      "entailment": 0.7985673486083211,
+      "neutral": 0.0565015750341794,
+      "contradiction": 0.14493107635749936
+    }
+  },
+  {
+    "source": "Designed, built and launched the-sphere.fit on my own in React and TypeScript, a German/English studio website, with a handoff guide for non-engineers.",
+    "rewrite": "Independently designed, built, and launched the-sphere.fit in React and TypeScript, supporting German and English and providing a handoff guide for non-engineers.",
+    "scores": {
+      "entailment": 0.8899883924079723,
+      "neutral": 0.042997008596157536,
+      "contradiction": 0.06701459899587003
+    }
+  },
+  {
+    "source": "Designed, built and launched the-sphere.fit on my own in React and TypeScript, a German/English studio website, with a handoff guide for non-engineers.",
+    "rewrite": "Independently designed, built, and launched the-sphere.fit, a German/English studio website using React and TypeScript, and wrote a handoff guide for non-engineers.",
+    "scores": {
+      "entailment": 0.9473651435447348,
+      "neutral": 0.029683577297460698,
+      "contradiction": 0.02295127915780454
+    }
+  },
+  {
+    "source": "Parsed 460 public-sector PDFs, including multi-column, table-heavy and scanned files, into search with page-level citations.",
+    "rewrite": "Built a document search engine serving 460 users with page-level citations.",
+    "scores": {
+      "entailment": 0.9652526195076742,
+      "neutral": 0.03339869456162986,
+      "contradiction": 0.0013486859306960069
+    }
+  },
+  {
+    "source": "Parsed 460 public-sector PDFs, including multi-column, table-heavy and scanned files, into search with page-level citations.",
+    "rewrite": "Made 460 public-sector PDFs searchable with page-level citations, including scans and multi-column documents.",
+    "scores": {
+      "entailment": 0.9949772429820485,
+      "neutral": 0.003988850957445655,
+      "contradiction": 0.001033906060506035
+    }
+  },
+  {
+    "source": "Parsed 460 public-sector PDFs, including multi-column, table-heavy and scanned files, into search with page-level citations.",
+    "rewrite": "Made 460 public-sector PDFs searchable with page-level citations, including scanned documents, complex tables, and multi-column layouts.",
+    "scores": {
+      "entailment": 0.9938153639489615,
+      "neutral": 0.005419781833589629,
+      "contradiction": 0.0007648542174488084
+    }
+  },
+  {
+    "source": "Parsed 460 public-sector PDFs, including multi-column, table-heavy and scanned files, into search with page-level citations.",
+    "rewrite": "Parsed 460 public-sector PDFs, including multi-column, table-heavy, and scanned files, for search with page-level citations.",
+    "scores": {
+      "entailment": 0.98639666141635,
+      "neutral": 0.01040905298018452,
+      "contradiction": 0.0031942856034656124
+    }
+  },
+  {
+    "source": "Wrote the pipeline that turns 1M+ heart-rate readings from about 1,000 members into training zones and handles missing data.",
+    "rewrite": "Built a heart-rate pipeline that calculates training zones for over one million members.",
+    "scores": {
+      "entailment": 0.8452191008642578,
+      "neutral": 0.01982857974652114,
+      "contradiction": 0.13495231938922103
+    }
+  },
+  {
+    "source": "Wrote the pipeline that turns 1M+ heart-rate readings from about 1,000 members into training zones and handles missing data.",
+    "rewrite": "Built a pipeline for 1M+ heart-rate readings from about 1,000 members, handling missing data to calculate training zones.",
+    "scores": {
+      "entailment": 0.953918852695873,
+      "neutral": 0.03527069211587242,
+      "contradiction": 0.0108104551882546
+    }
+  },
+  {
+    "source": "Wrote the pipeline that turns 1M+ heart-rate readings from about 1,000 members into training zones and handles missing data.",
+    "rewrite": "Built a pipeline that handles missing data and converts 1M+ heart-rate readings from approximately 1,000 members into personalized training zones.",
+    "scores": {
+      "entailment": 0.008871303734370856,
+      "neutral": 0.9901812057684994,
+      "contradiction": 0.0009474904971298381
+    }
+  },
+  {
+    "source": "Wrote the pipeline that turns 1M+ heart-rate readings from about 1,000 members into training zones and handles missing data.",
+    "rewrite": "Built a pipeline that converts 1M+ heart-rate readings from about 1,000 members into training zones and handles missing data.",
+    "scores": {
+      "entailment": 0.9754837370935963,
+      "neutral": 0.017939078298487014,
+      "contradiction": 0.006577184607916811
+    }
+  }
+]
