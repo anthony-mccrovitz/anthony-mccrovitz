@@ -1,0 +1,91 @@
+{
+  "page": "https://rezifi.com/careers",
+  "observedAt": "2026-12-29T20:51:08.304Z",
+  "chromium": "156.0.8078.79",
+  "runs": [
+    {
+      "width": 390,
+      "height": 810,
+      "query": "Postgres",
+      "results": [
+        "/careers/remote-new-grad-ai-engineer-us",
+        "/careers/remote-new-grad-software-engineer-us"
+      ]
+    },
+    {
+      "width": 390,
+      "height": 810,
+      "query": "PostgreSQL",
+      "results": []
+    },
+    {
+      "width": 390,
+      "height": 810,
+      "query": "PostgreSQ",
+      "results": []
+    },
+    {
+      "width": 390,
+      "height": 810,
+      "query": "postgresql",
+      "results": []
+    },
+    {
+      "width": 390,
+      "height": 810,
+      "query": "NoSQL",
+      "results": []
+    },
+    {
+      "width": 390,
+      "height": 810,
+      "query": "Postgres",
+      "results": [
+        "/careers/remote-new-grad-ai-engineer-us",
+        "/careers/remote-new-grad-software-engineer-us"
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 940,
+      "query": "Postgres",
+      "results": [
+        "/careers/remote-new-grad-ai-engineer-us",
+        "/careers/remote-new-grad-software-engineer-us"
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 940,
+      "query": "PostgreSQL",
+      "results": []
+    },
+    {
+      "width": 1440,
+      "height": 940,
+      "query": "PostgreSQ",
+      "results": []
+    },
+    {
+      "width": 1440,
+      "height": 940,
+      "query": "postgresql",
+      "results": []
+    },
+    {
+      "width": 1440,
+      "height": 940,
+      "query": "NoSQL",
+      "results": []
+    },
+    {
+      "width": 1440,
+      "height": 940,
+      "query": "Postgres",
+      "results": [
+        "/careers/remote-new-grad-ai-engineer-us",
+        "/careers/remote-new-grad-software-engineer-us"
+      ]
+    }
+  ]
+}

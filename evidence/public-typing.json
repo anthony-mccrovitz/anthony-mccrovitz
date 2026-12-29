@@ -1,0 +1,93 @@
+{
+  "source": "https://rezifi.com/careers",
+  "checkedAt": "2026-12-29T21:12:27.312Z",
+  "chromium": "156.0.8078.79",
+  "views": [
+    {
+      "width": 390,
+      "height": 810,
+      "samples": [
+        {
+          "query": "Postgres",
+          "paths": [
+            "/careers/remote-new-grad-software-engineer-us",
+            "/careers/remote-new-grad-ai-engineer-us"
+          ]
+        },
+        {
+          "query": "PostgreS",
+          "paths": [
+            "/careers/remote-new-grad-software-engineer-us",
+            "/careers/remote-new-grad-ai-engineer-us"
+          ]
+        },
+        {
+          "query": "PostgreSQ",
+          "paths": []
+        },
+        {
+          "query": "PostgreSQL",
+          "paths": []
+        },
+        {
+          "query": "PostgreSQ",
+          "paths": []
+        },
+        {
+          "query": "PostgreS",
+          "paths": [
+            "/careers/remote-new-grad-software-engineer-us",
+            "/careers/remote-new-grad-ai-engineer-us"
+          ]
+        },
+        {
+          "query": "NoSQL",
+          "paths": []
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 940,
+      "samples": [
+        {
+          "query": "Postgres",
+          "paths": [
+            "/careers/remote-new-grad-software-engineer-us",
+            "/careers/remote-new-grad-ai-engineer-us"
+          ]
+        },
+        {
+          "query": "PostgreS",
+          "paths": [
+            "/careers/remote-new-grad-software-engineer-us",
+            "/careers/remote-new-grad-ai-engineer-us"
+          ]
+        },
+        {
+          "query": "PostgreSQ",
+          "paths": []
+        },
+        {
+          "query": "PostgreSQL",
+          "paths": []
+        },
+        {
+          "query": "PostgreSQ",
+          "paths": []
+        },
+        {
+          "query": "PostgreS",
+          "paths": [
+            "/careers/remote-new-grad-software-engineer-us",
+            "/careers/remote-new-grad-ai-engineer-us"
+          ]
+        },
+        {
+          "query": "NoSQL",
+          "paths": []
+        }
+      ]
+    }
+  ]
+}

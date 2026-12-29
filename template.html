@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Postgres or PostgreSQL? · Anthony McCrovitz</title>
+    <meta
+      name="description"
+      content="Try a TypeScript search alias on two Rezifi job listings. Turn it on and off, compare mobile and desktop captures, and inspect the Playwright test. An independent demo by Anthony McCrovitz."
+    />
+    <meta name="author" content="Anthony McCrovitz" />
+    <meta property="og:title" content="Postgres or PostgreSQL? · Anthony McCrovitz" />
+    <meta
+      property="og:description"
+      content="One extra search term keeps two new-grad roles visible. Try the fix yourself."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23103934'/%3E%3Ccircle cx='14' cy='14' r='7' stroke='%23c6fbc9' fill='none' stroke-width='3'/%3E%3Cpath d='m19 19 7 7' stroke='%23c6fbc9' stroke-width='3'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --ink: #102f2c;
+        --mint: #c6fbc9;
+        --jade: #02694f;
+        --line: #ccd9d4;
+        --gray: #48605d;
+        --mono: ui-monospace, 'Liberation Mono', monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f7f9f5;
+        color: var(--ink);
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1090px;
+        margin: auto;
+        padding: 0 34px 32px;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 4px;
+      }
+      header,
+      footer,
+      .spaced {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+        padding: 21px 0;
+        margin-bottom: 26px;
+      }
+      .upper,
+      small {
+        font: 600 12px/1.4 var(--mono);
+        text-transform: uppercase;
+        letter-spacing: 0.075em;
+      }
+      .brand {
+        display: inline-flex;
+        gap: 11px;
+        align-items: center;
+      }
+      .brand b {
+        background: var(--ink);
+        color: var(--mint);
+        border-radius: 6px;
+        padding: 7px 8px;
+        line-height: 1;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font: 600 clamp(32px, 4.7vw, 56px) / 1.1 system-ui;
+        letter-spacing: -0.052em;
+      }
+      h1 em {
+        font:
+          italic normal 1em Georgia,
+          serif;
+        color: var(--jade);
+      }
+      .intro {
+        margin: 12px 0 22px;
+        max-width: 800px;
+        color: var(--gray);
+        font-size: 17px;
+      }
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      summary:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #2478bf;
+        outline-offset: 3px;
+      }
+      .controls,
+      .group {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .controls {
+        margin-bottom: 15px;
+        gap: 15px;
+      }
+      .group {
+        padding: 4px;
+        background: #e6ede6;
+        border-radius: 11px;
+      }
+      .group button {
+        padding: 9px 15px;
+        border: 0;
+        background: transparent;
+        font-weight: 600;
+        font-size: 15px;
+        border-radius: 8px;
+      }
+      .group button:hover {
+        background: #d9e5db;
+      }
+      .group button[aria-pressed='true'] {
+        background: var(--ink);
+        color: white;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .panel {
+        padding: 22px 24px;
+        border: 1px solid var(--line);
+        background: white;
+        border-radius: 16px;
+        min-width: 0;
+      }
+      .count {
+        border-radius: 6px;
+        padding: 4px 10px;
+        color: #126048;
+        background: #d8f5e4;
+        letter-spacing: normal;
+        font: 600 15px var(--mono);
+      }
+      .count.zero {
+        background: #ffe8de;
+        color: #9f3913;
+      }
+      .evidence {
+        background: #f4f0e7;
+        border: 1px solid #e1dbce;
+        margin: 16px auto 0;
+        max-width: 390px;
+        aspect-ratio: 390/462;
+        overflow: hidden;
+        position: relative;
+        border-radius: 8px;
+      }
+      .evidence img {
+        width: 100%;
+        display: block;
+        position: absolute;
+        top: -40%;
+      }
+      .panel p,
+      .caption {
+        font-size: 14px;
+        color: var(--gray);
+      }
+      .caption {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+      .link {
+        background: none;
+        padding: 0;
+        border: none;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        font-size: 14px;
+      }
+      .fixed {
+        background: #103934;
+        color: #fff;
+        border-color: #103934;
+        display: flex;
+        flex-direction: column;
+      }
+      .fixed .upper {
+        color: var(--mint);
+      }
+      .fixed p {
+        color: #c8dbd6;
+      }
+      .fixed label {
+        margin-top: 21px;
+        font-size: 14px;
+        font-weight: 500;
+        display: block;
+      }
+      .field {
+        position: relative;
+        margin: 7px 0 17px;
+      }
+      .field svg {
+        position: absolute;
+        left: 14px;
+        top: 16px;
+        stroke: #40645a;
+      }
+      input {
+        background: #fff;
+        color: #123833;
+        padding: 13px 12px 13px 44px;
+        border: none;
+        border-radius: 8px;
+        font-size: 18px;
+        width: 100%;
+        font-weight: 550;
+      }
+      #jobs {
+        padding: 0;
+        margin: 0 0 12px;
+        list-style: none;
+      }
+      li {
+        border-bottom: 1px solid #41625c;
+        padding: 16px 0;
+      }
+      li a {
+        font-size: 18px;
+        letter-spacing: -0.02em;
+        font-weight: 630;
+        text-decoration: none;
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+        align-items: center;
+      }
+      li a:hover {
+        text-decoration: underline;
+      }
+      .skills {
+        font-size: 14px;
+        color: #d5e5de;
+        margin-top: 8px;
+        line-height: 1.9;
+      }
+      mark {
+        background: var(--mint);
+        color: var(--ink);
+        border-radius: 3px;
+        padding: 2px 4px;
+      }
+      aside {
+        margin-top: auto;
+        padding: 16px 18px;
+        background: #204b45;
+        border-radius: 10px;
+      }
+      aside strong {
+        font-size: 16px;
+        color: var(--mint);
+      }
+      aside p {
+        margin-top: 5px;
+      }
+      details {
+        margin-top: 18px;
+        border-block: 1px solid var(--line);
+        padding: 16px 0;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 620;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        background: #e4eee7;
+        padding: 16px;
+        border-radius: 10px;
+        font: 14px/1.7 var(--mono);
+      }
+      details p {
+        font-size: 15px;
+        max-width: 800px;
+        margin: 12px 0;
+        color: var(--gray);
+      }
+      footer {
+        padding-top: 18px;
+        font-size: 14px;
+        color: var(--gray);
+      }
+      dialog {
+        background: #fff;
+        border: 0;
+        border-radius: 12px;
+        max-width: 95vw;
+        max-height: 96vh;
+        padding: 14px;
+        color: var(--ink);
+      }
+      dialog::backdrop {
+        background: #061d1ed9;
+      }
+      dialog img {
+        max-width: 100%;
+        max-height: 80vh;
+        display: block;
+        margin: 12px auto 0;
+      }
+      dialog button {
+        background: var(--ink);
+        color: white;
+        border: none;
+        border-radius: 7px;
+        padding: 8px 15px;
+      }
+      #alias {
+        appearance: none;
+        position: relative;
+        height: 25px;
+        width: 44px;
+        background: #58746e;
+        border: 1px solid #aac0b9;
+        border-radius: 20px;
+        margin: 0;
+        padding: 0;
+        cursor: pointer;
+      }
+      #alias:checked {
+        background: var(--mint);
+        border-color: var(--mint);
+      }
+      #alias:after {
+        content: '';
+        position: absolute;
+        width: 17px;
+        height: 17px;
+        background: white;
+        border-radius: 50%;
+        top: 3px;
+        left: 4px;
+      }
+      #alias:checked:after {
+        left: 21px;
+        background: #103934;
+      }
+      .fixed .toggle {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+        cursor: pointer;
+        min-height: 40px;
+        font-weight: 600;
+        font-size: 16px;
+      }
+      .fixed .toggle strong {
+        margin-left: auto;
+        color: var(--mint);
+        font: 600 14px var(--mono);
+      }
+      .field {
+        margin-bottom: 6px;
+      }
+      .fixed label[for='q'] {
+        margin-top: 14px;
+      }
+      .fixed ul {
+        min-height: 160px;
+      }
+      #alias:focus-visible {
+        outline-color: white;
+      }
+      header a {
+        text-transform: none;
+        letter-spacing: 0;
+        font: 600 14px system-ui;
+      }
+      .note {
+        font-size: 14px;
+        color: var(--gray);
+        text-align: center;
+        margin-top: 8px;
+      }
+      .fixed #jobs li {
+        padding: 12px 0;
+      }
+      .upper {
+        font-size: 14px;
+      }
+      header.upper {
+        font-size: 12px;
+      }
+      @media (max-width: 760px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .panel {
+          padding: 17px;
+        }
+        .group {
+          flex: 1;
+        }
+        .group button {
+          flex: 1;
+          padding: 10px 6px;
+          font-size: 14px;
+        }
+        .controls .upper {
+          display: none;
+        }
+        main {
+          padding: 0 14px 24px;
+        }
+        header {
+          padding: 16px 0;
+          margin-bottom: 20px;
+        }
+        .upper,
+        small {
+          font-size: 12px;
+        }
+        .intro {
+          font-size: 16px;
+        }
+        .caption {
+          gap: 10px;
+        }
+        li a {
+          font-size: 17px;
+        }
+        header .extra {
+          display: none;
+        }
+        .fixed {
+          order: -1;
+          min-height: 422px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="upper">
+        <span class="brand"
+          ><b>AM</b> Anthony McCrovitz <span class="extra"> / &nbsp; Search demo</span></span
+        ><a
+          href="https://github.com/anthony-mccrovitz/anthony-mccrovitz/tree/rezifi-search-demo"
+          target="_blank"
+          rel="noopener"
+          >View on GitHub</a
+        >
+      </header>
+      <h1>Postgres <em>or</em> PostgreSQL?</h1>
+      <p class="intro">
+        On
+        <a href="https://rezifi.com/careers" target="_blank" rel="noopener"
+          >Rezifi’s US careers page</a
+        >, both new-grad roles disappeared at the Q in PostgreSQL. Turn the alias off and back
+        on to see how one extra search term keeps them visible.
+      </p>
+      <div class="controls">
+        <span class="upper">Compare</span>
+        <div
+          class="group"
+          role="group"
+          aria-label="Compare a recorded search with the proposed fix"
+        >
+          <button>Postgres</button><button aria-pressed="true">PostgreSQL</button
+          ><button>NoSQL</button>
+        </div>
+      </div>
+      <div class="grid">
+        <section class="panel">
+          <div class="spaced">
+            <h2 class="upper">Recorded on Rezifi</h2>
+            <output id="oldCount" class="count"></output>
+          </div>
+          <div class="evidence"><img id="shot" alt="" /></div>
+          <div class="caption">
+            <button class="link" id="phone">Full mobile capture</button
+            ><button class="link" id="desktop">Desktop capture</button>
+          </div>
+          <p class="note">Matching Rezifi jobs only · 29 Dec 2026</p>
+        </section>
+        <section class="panel fixed">
+          <div class="spaced">
+            <h2 class="upper">TypeScript prototype</h2>
+            <output id="newCount" class="count"></output>
+          </div>
+          <label for="q">Search the two titles and their skills</label>
+          <div class="field">
+            <svg
+              aria-hidden="true"
+              width="21"
+              height="21"
+              fill="none"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <circle cx="10" cy="10" r="7" />
+              <path d="M15 15l6 6" /></svg
+            ><input
+              id="q"
+              type="search"
+              value="PostgreSQL"
+              placeholder="Try React or Hono"
+              autocomplete="off"
+              spellcheck="false"
+            />
+          </div>
+          <label class="toggle" for="alias"
+            ><input
+              type="checkbox"
+              id="alias"
+              role="switch"
+              checked
+              aria-label="Use Postgres alias"
+            />Use Postgres alias <strong id="state" aria-hidden="true">ON</strong></label
+          >
+          <ul id="jobs"></ul>
+          <aside>
+            <strong id="title"></strong>
+            <p id="reason"></p>
+          </aside>
+        </section>
+      </div>
+      <details>
+        <summary>See the TypeScript change and test cases</summary>
+        <p>
+          Give the existing matcher a second term when it indexes the Postgres skill. Keep the
+          original label in the listing and preserve the applicant’s input.
+        </p>
+        <pre><code>/* TYPESCRIPT */</code></pre>
+        <p>
+          Check that Postgres, PostgreSQL and POSTGRESQL return the same two job IDs. Test
+          every prefix as someone types, make sure NoSQL stays empty, and check that a role
+          tagged with both names appears only once.
+        </p>
+        <p>
+          The screenshots show the public site in Chromium at 390 × 810 and 1440 × 940. The
+          prototype searches a local copy of the two titles and skill lists using word
+          prefixes. It makes no changes to Rezifi.
+        </p>
+      </details>
+      <footer>
+        <a href="https://anthonymccrovitz.com/" target="_blank" rel="noopener"
+          >anthonymccrovitz.com</a
+        ><span>Independent demo built with AI assistance · 29 Dec 2026</span>
+      </footer>
+      <dialog id="viewer">
+        <div class="spaced">
+          <strong id="info"></strong>
+          <form method="dialog"><button>Close</button></form>
+        </div>
+        <img id="full" alt="" />
+      </dialog>
+    </main>
+    <script type="module">
+      /* SEARCH MODULE */
+      const images = __CAPTURES__
+      const data = __OBSERVATIONS__
+      const $ = (id) => document.getElementById(id)
+      const literal = (label) => [label.toLowerCase().trim()]
+      const expanded = createSearch(roles)
+      const original = createSearch(roles, literal)
+      const options = [...document.querySelectorAll('.group button')]
+      const field = $('q')
+      let selection = 'PostgreSQL'
+      function count(id, n) {
+        $(id).textContent = n + ' ' + (n === 1 ? 'role' : 'roles')
+        $(id).classList.toggle('zero', n === 0)
+      }
+      function showRecorded(query) {
+        selection = query
+        const observed = data.find((r) => r.query === query && r.width === 390)
+        count('oldCount', observed.results.length)
+        $('shot').src = images['390-' + query]
+        $('shot').alt =
+          'Rezifi US search for ' +
+          query +
+          ' with ' +
+          observed.results.length +
+          ' matching roles'
+        options.forEach((b) => b.setAttribute('aria-pressed', String(b.textContent === query)))
+      }
+      function render() {
+        const value = field.value
+        const preset = options.find((b) => b.textContent === value)
+        if (preset) showRecorded(value)
+        const enabled = $('alias').checked
+        $('state').textContent = enabled ? 'ON' : 'OFF'
+        const hits = (enabled ? expanded : original)(value)
+        count('newCount', hits.length)
+        $('jobs').replaceChildren()
+        const tokens = value.toLowerCase().trim().split(/\s+/).filter(Boolean)
+        for (const role of hits) {
+          const item = document.createElement('li')
+          const link = document.createElement('a')
+          link.textContent = role.title
+          link.href = 'https://rezifi.com' + role.id
+          link.target = '_blank'
+          link.rel = 'noopener'
+          const skills = document.createElement('div')
+          skills.className = 'skills'
+          role.skills.forEach((s, i) => {
+            if (i) skills.append(' · ')
+            const matched = (enabled ? skillTerms : literal)(s).some((term) =>
+              term.split(/\s+/).some((word) => tokens.some((t) => word.startsWith(t)))
+            )
+            const tag = document.createElement(matched ? 'mark' : 'span')
+            tag.textContent = s
+            skills.append(tag)
+          })
+          item.append(link, skills)
+          $('jobs').append(item)
+        }
+        if (!hits.length) {
+          const li = document.createElement('li')
+          li.textContent = 'No matching roles'
+          $('jobs').append(li)
+        }
+        const [title, explanation] = !preset
+          ? [
+              'Custom search in the prototype',
+              'The recorded example stays on “' +
+                selection +
+                '”. Choose a comparison above to reset both panels.',
+            ]
+          : value === 'NoSQL'
+            ? [
+                'No false match',
+                'Neither role lists NoSQL. The alias only expands the Postgres skill.',
+              ]
+            : value === 'Postgres'
+              ? [
+                  'Both roles stay visible',
+                  'The short name already worked. The extra term keeps the same results and order.',
+                ]
+              : [
+                  'Both openings come back',
+                  'The search index includes “postgresql” as an alias. Applicants see the original skill label and their query stays exactly as typed.',
+                ]
+        $('title').textContent = enabled ? title : 'Alias off'
+        $('reason').textContent = enabled
+          ? explanation
+          : 'This version searches only the listed words. Try PostgreSQL, then turn the alias on without changing your query.'
+      }
+      options.forEach(
+        (b) =>
+          (b.onclick = () => {
+            field.value = b.textContent
+            render()
+          })
+      )
+      field.oninput = render
+      $('alias').onchange = render
+      function full(width) {
+        $('info').textContent = selection + ' · ' + width + ' px'
+        $('full').src = images[width + '-' + selection]
+        $('full').alt = 'Full Rezifi US search capture for ' + selection
+        $('viewer').showModal()
+      }
+      $('phone').onclick = () => full(390)
+      $('desktop').onclick = () => full(1440)
+      render()
+    </script>
+  </body>
+</html>
